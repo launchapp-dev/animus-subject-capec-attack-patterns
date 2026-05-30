@@ -1,0 +1,64 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-capec-attack-patterns"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "CAPEC attack patterns subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-capec-attack-patterns"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "capec.attack_pattern/list",
+  "capec.attack_pattern/get",
+  "capec.attack_pattern/schema",
+  "health/check",
+]
+subject_kinds = ["capec.attack_pattern"]
+
+[[env]]
+key = "CAPEC_DATA_URL"
+description = "Optional CAPEC comprehensive dictionary XML zip URL. Defaults to https://capec.mitre.org/data/xml/views/2000.xml.zip."
+required = false
+
+[[env]]
+key = "CAPEC_ID"
+description = "Optional CAPEC id filter such as CAPEC-1 or 1."
+required = false
+
+[[env]]
+key = "CAPEC_ABSTRACTION"
+description = "Optional abstraction filter such as Meta, Standard, or Detailed."
+required = false
+
+[[env]]
+key = "CAPEC_STATUS"
+description = "Optional native status filter such as Draft, Stable, or Deprecated."
+required = false
+
+[[env]]
+key = "CAPEC_SEVERITY"
+description = "Optional severity filter such as Low, Medium, or High."
+required = false
+
+[[env]]
+key = "CAPEC_QUERY"
+description = "Optional local text query applied to attack pattern metadata."
+required = false
+
+[[env]]
+key = "CAPEC_INCLUDE_DEPRECATED"
+description = "Set to true to include deprecated CAPEC entries. Defaults to false."
+required = false
+
+[[env]]
+key = "CAPEC_LIMIT"
+description = "Optional list page size from 1 to 200. Defaults to 50."
+required = false
